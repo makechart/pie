@@ -1,5 +1,17 @@
 # Change Logs
 
+## v0.1.0
+
+ - add `styles`: style presets for quick style picking. each is `{id, name: {en, zh-TW}, config}`, and `config` only has what differs from the defaults
+   - `default`: the default look
+   - `pie`: a full pie ( no hole )
+   - `ring`: a thin ring
+   - `gaps`: separated wedges with wide gaps
+   - `bottom`: a thick donut with the legend below
+   - `minimal`: no legend, with thin gaps between wedges
+ - add test cases `style-*`, one for each style
+
+
 ## v0.0.8
 
  - specify the `@makechart/base` version in `extend` ( `^0.2.2` ), instead of always loading the latest base ( main )
