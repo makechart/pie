@@ -30,6 +30,26 @@ mod = ({context, t}) ->
       name: {key: \name}
       category: [{key: \c1}, {key: \c2}, {key: \c3}]
       value: {key: \val}
+  # 樣式預設集: 編輯器套用時先重設為預設值再深度合併 config ( palette 與 background 保留 ),
+  # 所以 config 只寫跟預設不同的部分. pie 可調的外觀只有 donut 與 legend, 樣式就從這兩組做變化
+  styles:
+    * id: \default, name: {en: "Default", "zh-TW": "預設"}, config: {}
+    * id: \pie, name: {en: "Pie", "zh-TW": "實心圓餅"}
+      config: donut: {percent: 0, padding: 0}
+    * id: \ring, name: {en: "Thin ring", "zh-TW": "細環"}
+      config: donut: {percent: 0.86, padding: 0}
+    # padding 也決定扇形之間的縫 ( padAngle ), 加大就成為分離的扇形
+    * id: \gaps, name: {en: "Separated wedges", "zh-TW": "扇形間隔"}
+      config: donut: {percent: 0.45, padding: 0.4}
+    * id: \bottom, name: {en: "Legend below", "zh-TW": "圖例在下"}
+      config:
+        donut: {percent: 0.32}
+        legend: {position: \bottom}
+    # 不要圖例, 圓環放到最大, 扇形之間留細縫
+    * id: \minimal, name: {en: "Minimal", "zh-TW": "極簡"}
+      config:
+        donut: {percent: 0.6, padding: 0.1}
+        legend: {enabled: false}
   config: chart.utils.config.from({
     tip: \tip
     preset: \default

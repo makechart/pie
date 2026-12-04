@@ -104,3 +104,18 @@ mctest.suite do
         for i from 1 to 4
           c.anim.step 70
           ctx.capture "t#{i * 70}"
+
+# 樣式預設集 ( mod.styles ): 直接拿 mod 裡的 config 套, 跟網站一樣只合併部分設定. 資料用固定種子的 flat 6
+style = (id) -> (c) ->
+  c.config c.mod.styles.find(-> it.id == id).config
+  c.resize!
+  c.render!
+# 補間 350ms, lite 版推 anim 的時鐘讓它跑完
+settle = (c, ctx) ->
+  if c.anim => for i from 0 til 40 => c.anim.step 16
+  else ctx.wait 450
+mctest.suite do
+  size: [480, 360]
+  data: {flat: flat 6}
+  cases: <[default pie ring gaps bottom minimal]>.map (id) ->
+    name: "style-#id", data: \flat, steps: [style(id), settle]
